@@ -1,0 +1,93 @@
+# arb-observer config
+# Edit pairs below.  Each pair must be manually verified for identical resolution.
+# Auto-matched pairs from discover.py are UNVETTED — never trade without checking.
+
+settings:
+  gas: 0.40          # estimated gas/withdrawal cost in dollars
+  buffer: 0.005      # minimum net edge to flag as opportunity
+  interval: 1.5      # seconds between polls (sim mode)
+  duration: 30       # default observation window (seconds)
+
+pairs:
+  # ── Examples (disabled) ──────────────────────────────────────────────────
+  - pair_id: example-cross-cpi
+    yes_venue: polymarket
+    yes_ref: "PLACEHOLDER_YES_TOKEN:PLACEHOLDER_NO_TOKEN"
+    no_venue: kalshi
+    no_ref: PLACEHOLDER-KALSHI-TICKER
+    poly_fee_rate: 0.01
+    q_estimate: 0.004
+    max_pairs_per_trade: 200
+    enabled: false
+    verified_on: ""
+    revet_days: 30
+    resolution_notes: "Replace refs; verify both read same source/cutoff."
+
+  - pair_id: example-kalshi-internal
+    yes_venue: kalshi
+    yes_ref: PLACEHOLDER-KALSHI-TICKER
+    no_venue: kalshi
+    no_ref: PLACEHOLDER-KALSHI-TICKER
+    poly_fee_rate: 0.0
+    q_estimate: 0.0
+    max_pairs_per_trade: 200
+    enabled: false
+    resolution_notes: "Same market both legs; no cross-venue resolution risk."
+
+  # ── Vetted World Cup pair: Türkiye vs USA — USA win ──────────────────────
+  - pair_id: wc-turusa-usa-poly-yes
+    yes_venue: polymarket
+    yes_ref: "47236739815607347436394828740644657912816815268002585518946427187074399713739:11351859697951031534193329704747483382789005872861046709981786676180376107985"
+    no_venue: kalshi
+    no_ref: KXWCGAME-26JUN25TURUSA-USA
+    poly_fee_rate: 0.01
+    q_estimate: 0.02
+    max_pairs_per_trade: 100
+    enabled: true
+    verified_on: "2026-06-23"
+    revet_days: 7
+    resolution_notes: >
+      Both: USA wins in 90min+stoppage -> YES.
+      Mismatch: cancellation Poly->No, Kalshi->fair price.
+      Negligible for active WC match.
+
+  - pair_id: wc-turusa-usa-kalshi-yes
+    yes_venue: kalshi
+    yes_ref: KXWCGAME-26JUN25TURUSA-USA
+    no_venue: polymarket
+    no_ref: "47236739815607347436394828740644657912816815268002585518946427187074399713739:11351859697951031534193329704747483382789005872861046709981786676180376107985"
+    poly_fee_rate: 0.01
+    q_estimate: 0.02
+    max_pairs_per_trade: 100
+    enabled: true
+    verified_on: "2026-06-23"
+    revet_days: 7
+    resolution_notes: >
+      Reverse direction.  Both: USA wins in 90min+stoppage -> YES.
+      Mismatch: cancellation Poly->No, Kalshi->fair price.
+      Negligible for active WC match.
+
+  # ── Synthetic pairs (sim mode only) ──────────────────────────────────────
+  - pair_id: SIM-1
+    yes_venue: polymarket
+    yes_ref: SIM-1
+    no_venue: kalshi
+    no_ref: SIM-1
+    poly_fee_rate: 0.01
+    q_estimate: 0.004
+    max_pairs_per_trade: 200
+    enabled: true
+    verified_on: "2026-06-20"
+    resolution_notes: "Synthetic pair for offline pipeline validation."
+
+  - pair_id: SIM-2
+    yes_venue: polymarket
+    yes_ref: SIM-2
+    no_venue: kalshi
+    no_ref: SIM-2
+    poly_fee_rate: 0.01
+    q_estimate: 0.02
+    max_pairs_per_trade: 200
+    enabled: true
+    verified_on: "2026-06-20"
+    resolution_notes: "Synthetic pair with higher mismatch estimate (tighter gate)."

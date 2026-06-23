@@ -1,0 +1,8 @@
+pyyaml>=6.0
+requests>=2.31
+websockets>=12        # only needed for --transport ws (Polymarket WS feed)
+
+# For Phase 2+ live TRADING (not used by this read-only observer):
+#   py-clob-client>=0.34      # Polymarket order signing/placement
+#   cryptography>=42          # Kalshi RSA-PSS request/WS signing
+#   pytest>=8                 # running the test suite
